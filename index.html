@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#147d69" />
+    <title>Plomerías GI | Agenda de servicios</title>
+
+    <!-- Los estilos y la biblioteca de Supabase se cargan antes de la app. -->
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="app.js"></script>
+  </head>
+
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="#">
+          <span class="brand-mark">GI</span>
+          <span>
+            <b>Plomerías GI</b>
+            <small>Agenda de servicios</small>
+          </span>
+        </a>
+        <!-- app.js agrega aquí el nombre de usuario y el botón de salida. -->
+        <div id="session-area"></div>
+      </header>
+
+      <main>
+        <!-- Acceso: los formularios de inicio y registro comparten esta tarjeta. -->
+        <section id="auth-view" class="auth-layout">
+          <div class="welcome">
+            <p class="eyebrow">SERVICIO CONFIABLE, A TU TIEMPO</p>
+            <h1>Tu próximo trabajo,<br />bien organizado.</h1>
+            <p>Agenda un servicio de plomería y mantén toda la información en un solo lugar.</p>
+            <div class="trust">
+              <span>✓</span>
+              Agenda clara para clientes y equipo
+            </div>
+          </div>
+
+          <div class="card auth-card">
+            <div class="tabs">
+              <button class="tab active" data-auth="login">Iniciar sesión</button>
+              <button class="tab" data-auth="register">Crear cuenta</button>
+            </div>
+
+            <form id="login-form">
+              <h2>Qué gusto verte</h2>
+              <p class="muted">Ingresa a tu cuenta para continuar.</p>
+              <label>
+                Correo electrónico
+                <input name="email" type="email" placeholder="tu@correo.com" required autocomplete="email" />
+              </label>
+              <label>
+                Contraseña
+                <input name="password" type="password" placeholder="Tu contraseña" required autocomplete="current-password" />
+              </label>
+              <button class="button primary full">Iniciar sesión</button>
+            </form>
+
+            <form id="register-form" class="hidden">
+              <h2>Crea tu cuenta</h2>
+              <p class="muted">Después podrás solicitar y seguir tus servicios.</p>
+              <label>
+                Nombre completo
+                <input name="name" placeholder="Tu nombre" required autocomplete="name" />
+              </label>
+              <label>
+                Teléfono
+                <input name="phone" type="tel" placeholder="55 1234 5678" required autocomplete="tel" />
+              </label>
+              <label>
+                Correo electrónico
+                <input name="email" type="email" placeholder="tu@correo.com" required autocomplete="email" />
+              </label>
+              <label>
+                Contraseña
+                <input name="password" type="password" minlength="8" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" />
+              </label>
+              <button class="button primary full">Crear cuenta</button>
+            </form>
+
+            <div id="auth-message" class="notice hidden"></div>
+          </div>
+        </section>
+
+        <!-- app.js muestra esta sección cuando existe una sesión válida. -->
+        <section id="app-view" class="hidden">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" id="role-label"></p>
+              <h1 id="greeting">Agenda</h1>
+              <p class="muted" id="page-description"></p>
+            </div>
+            <div id="admin-actions"></div>
+          </div>
+
+          <div id="stats" class="stats"></div>
+
+          <!-- Panel del cliente: crear una solicitud y consultar las propias. -->
+          <div id="client-panel" class="content-grid hidden">
+            <section class="card form-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">NUEVA SOLICITUD</p>
+                  <h2>Cuéntanos qué necesitas</h2>
+                </div>
+                <span class="step">01</span>
+              </div>
+              <p class="muted">Elige el servicio y la fecha que mejor te funcione. Confirmaremos tu cita pronto.</p>
+
+              <form id="request-form">
+                <label>
+                  Tipo de trabajo
+                  <select name="job_type_id" id="job-select" required></select>
+                </label>
+                <label>
+                  Fecha preferida
+                  <input name="preferred_date" type="date" required />
+                </label>
+                <label>
+                  Dirección del servicio
+                  <input name="address" placeholder="Calle, número, colonia y ciudad" required />
+                </label>
+                <label>
+                  Detalles del trabajo
+                  <textarea name="description" rows="4" placeholder="Cuéntanos brevemente qué sucede" required></textarea>
+                </label>
+                <button class="button primary">Enviar solicitud <span>→</span></button>
+              </form>
+            </section>
+
+            <section>
+              <div class="section-title list-heading">
+                <div>
+                  <p class="eyebrow">TUS SERVICIOS</p>
+                  <h2>Mis solicitudes</h2>
+                </div>
+              </div>
+              <div id="client-requests" class="request-list"></div>
+            </section>
+          </div>
+
+          <!-- Panel del administrador: app.js cambia entre estas cuatro vistas. -->
+          <div id="admin-panel" class="hidden">
+            <div class="admin-tabs">
+              <button class="admin-tab active" data-view="agenda">Agenda</button>
+              <button class="admin-tab" data-view="requests">Solicitudes</button>
+              <button class="admin-tab" data-view="services">Tipos de trabajo</button>
+              <button class="admin-tab" data-view="users">Usuarios</button>
+            </div>
+            <section id="admin-content"></section>
+          </div>
+        </section>
+
+        <!-- Mensajes breves de confirmación y error. -->
+        <div id="toast" role="status" class="toast hidden"></div>
+      </main>
+
+      <footer>
+        Plomerías GI <span>•</span> Agenda y seguimiento de servicios
+      </footer>
+    </div>
+  </body>
+</html>
